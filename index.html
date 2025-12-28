@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="협업 시너지 계산기 - 두 사람의 이름으로 협업 시너지를 계산합니다">
+    <title>협업 시너지 계산기</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">협업 시너지 계산기</h1>
+            <p class="subtitle">두 사람의 이름을 입력하고 협업 시너지를 확인해보세요! ✨</p>
+        </header>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="name1" class="name-input" placeholder="첫 번째 이름" autocomplete="off">
+                <input type="text" id="name2" class="name-input" placeholder="두 번째 이름" autocomplete="off">
+            </div>
+            <button id="randomBtn" class="random-btn">
+                <span class="random-icon">🎲</span>
+                랜덤 지정
+            </button>
+        </div>
+
+        <!-- Action Button -->
+        <button id="calculateBtn" class="calculate-btn">
+            <span class="btn-text">시너지 측정!</span>
+            <span class="btn-glow"></span>
+        </button>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="result-section hidden">
+            <!-- Loading Animation -->
+            <div id="loadingAnimation" class="loading-container">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">시너지 계산 중...</p>
+            </div>
+
+            <!-- Result Display -->
+            <div id="resultDisplay" class="result-display hidden">
+                <div class="score-container">
+                    <div class="score-number" id="scoreNumber">0</div>
+                    <div class="score-percent">%</div>
+                </div>
+                <div class="score-comment" id="scoreComment"></div>
+            </div>
+        </div>
+
+        <!-- Reset Button -->
+        <button id="resetBtn" class="reset-btn hidden">
+            다시 측정하기
+        </button>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <div class="history-header">
+                <h2 class="history-title">오늘 측정한 팀들</h2>
+                <button id="clearHistoryBtn" class="clear-history-btn" title="기록 전체 삭제">
+                    🗑️ 기록 삭제
+                </button>
+            </div>
+            <div id="historyList" class="history-list">
+                <p class="history-empty">아직 측정 기록이 없습니다</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
